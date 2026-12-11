@@ -16,7 +16,7 @@ Extract the two FIRE 2014 SOCO archives into `dataset/local/` or use `--raw PATH
 
 ## Quick run
 
-Encode the Java training corpus and scenario C2 using the notebook's three model families. The fixed classifier gives a short local reconstruction. Its decision cutoff comes from out-of-fold training predictions.
+Encode the Java training corpus and scenario C2 using the three model families. The fixed classifier gives a short local reconstruction. Its decision cutoff comes from out-of-fold training predictions.
 
 ```sh
 python run.py embed --language java --scenario C2 --out work/java-c2.npz
@@ -27,7 +27,7 @@ Omit `--scenario` to encode all five scenarios, or use `--language c --scenario 
 
 ## AutoML
 
-Run Auto-sklearn on Linux x86-64 with Python 3.7.17, SWIG and a C/C++ compiler. Use the separate historical setup below and reuse the embedding files generated in the Python 3.12 environment. The recovered C/C++ notebook sweeps nine cutoffs. Repeat `--threshold` to select a sweep. The original fitted classifier and original Java cutoff are unavailable.
+Run Auto-sklearn on Linux x86-64 with Python 3.7.17, SWIG and a C/C++ compiler. Use the separate historical setup below and reuse the embedding files generated in the Python 3.12 environment. The C/C++ reconstruction sweeps nine cutoffs. Repeat `--threshold` to select a sweep. The original fitted classifier and original Java cutoff are unavailable.
 
 <details>
 <summary>Install the historical Auto-sklearn environment</summary>
